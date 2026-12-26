@@ -1,0 +1,152 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SppModManager.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AppBg" Color="#08090b" />
+          <SolidColorBrush x:Key="AppFg" Color="#edf0f7" />
+          <SolidColorBrush x:Key="AppSurface" Color="#101216" />
+          <SolidColorBrush x:Key="AppBorder" Color="#262a33" />
+          <SolidColorBrush x:Key="AppHover" Color="#1b1e26" />
+          <SolidColorBrush x:Key="AppAccent" Color="#245bc3" />
+          <SolidColorBrush x:Key="AppAccentHover" Color="#19499f" />
+          <SolidColorBrush x:Key="AppAccentPressed" Color="#163d82" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AppBg" Color="#f1f5fb" />
+          <SolidColorBrush x:Key="AppFg" Color="#17243b" />
+          <SolidColorBrush x:Key="AppSurface" Color="#ffffff" />
+          <SolidColorBrush x:Key="AppBorder" Color="#cbd6e6" />
+          <SolidColorBrush x:Key="AppHover" Color="#e2ebfb" />
+          <SolidColorBrush x:Key="AppAccent" Color="#245bc3" />
+          <SolidColorBrush x:Key="AppAccentHover" Color="#19499f" />
+          <SolidColorBrush x:Key="AppAccentPressed" Color="#163d82" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource AppBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource AppFg}" />
+      <Setter Property="FontFamily" Value="Segoe UI, Inter, sans-serif" />
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource AppSurface}" />
+      <Setter Property="Padding" Value="14,12" />
+    </Style>
+
+    <Style Selector="Button.choice">
+      <Setter Property="Background" Value="{DynamicResource AppSurface}" />
+      <Setter Property="Foreground" Value="{DynamicResource AppFg}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="15,9" />
+    </Style>
+    <Style Selector="Button.choice:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppHover}" />
+    </Style>
+    <Style Selector="Button.choice:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppHover}" />
+    </Style>
+
+    <Style Selector="Button.compact">
+      <Setter Property="Background" Value="{DynamicResource AppSurface}" />
+      <Setter Property="Foreground" Value="{DynamicResource AppFg}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="8,7" />
+    </Style>
+    <Style Selector="Button.compact:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppHover}" />
+    </Style>
+    <Style Selector="Button.compact:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppSurface}" />
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+
+    <Style Selector="Button.check">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.check:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.check:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.check:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+
+    <Style Selector="Button.path">
+      <Setter Property="Background" Value="{DynamicResource AppHover}" />
+      <Setter Property="Foreground" Value="{DynamicResource AppFg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="9,7" />
+    </Style>
+    <Style Selector="Button.path:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppBorder}" />
+    </Style>
+
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource AppAccent}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="15,9" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppAccentHover}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppAccentPressed}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <Style Selector="TextBox.editor">
+      <Setter Property="Background" Value="{DynamicResource AppBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource AppFg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="9,6" />
+    </Style>
+
+    <Style Selector="ComboBox.pref">
+      <Setter Property="Background" Value="{DynamicResource AppBg}" />
+      <Setter Property="Foreground" Value="{DynamicResource AppFg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="9,5" />
+    </Style>
+
+    <Style Selector="ListBoxItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AppAccent}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+  </Application.Styles>
+</Application>

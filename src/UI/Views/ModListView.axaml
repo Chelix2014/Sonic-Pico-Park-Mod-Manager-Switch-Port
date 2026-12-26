@@ -1,0 +1,128 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SppModManager.UI.Views.ModListView">
+  <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="16">
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,14" MinHeight="40">
+      <Image Grid.Column="0" Source="avares://SppModManager/Mod Manager.ico"
+             Width="40" Height="40" RenderOptions.BitmapInterpolationMode="None"
+             Margin="0,0,10,0" VerticalAlignment="Center" />
+      <TextBlock Grid.Column="1" Text="Sonic Pico Park Mod Manager"
+                 FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
+      <Button Grid.Column="2" x:Name="SettingsBtn" Content="Настройки"
+              Classes="compact" VerticalAlignment="Center" Click="OnOpenSettings" />
+    </Grid>
+
+    <Border Grid.Row="1" Background="{DynamicResource AppSurface}"
+              BorderBrush="{DynamicResource AppBorder}" BorderThickness="1">
+        <Grid RowDefinitions="Auto,*">
+          <Grid Grid.Row="0" ColumnDefinitions="40,5*,90,4*" Height="32"
+                Background="{DynamicResource AppHover}">
+            <Border Grid.Column="0" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,1,1">
+              <Button x:Name="ClearBtn" Classes="check" Click="OnClearAllChecks">
+                <Border Width="15" Height="15" CornerRadius="0"
+                        BorderBrush="{DynamicResource AppFg}" BorderThickness="1">
+                  <Path Data="M0,4 L3,7 L8.5,0"
+                        Width="9" Height="7" Stretch="Uniform"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Stroke="{DynamicResource AppFg}" StrokeThickness="1.1"
+                        StrokeLineCap="Flat" StrokeJoin="Miter" />
+                </Border>
+              </Button>
+            </Border>
+            <Border Grid.Column="1" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,1,1">
+              <TextBlock x:Name="ColModHeader" VerticalAlignment="Center" Padding="8,0" />
+            </Border>
+            <Border Grid.Column="2" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,1,1">
+              <TextBlock x:Name="VersionHeader" VerticalAlignment="Center" Padding="8,0" />
+            </Border>
+            <Border Grid.Column="3" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,0,1">
+              <TextBlock x:Name="AuthorHeader" VerticalAlignment="Center" Padding="8,0" />
+            </Border>
+          </Grid>
+
+          <ListBox Grid.Row="1" x:Name="ModsList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Padding="0"
+                   Background="{DynamicResource AppSurface}"
+                   BorderThickness="0"
+                   DoubleTapped="OnModDoubleTapped">
+            <ListBox.ContextMenu>
+              <ContextMenu Opening="OnContextMenuOpening">
+                <MenuItem x:Name="CtxAbout" Header="О моде" Click="OnAboutSelected" />
+                <MenuItem x:Name="CtxOpenFolder" Header="Открыть папку мода" Click="OnOpenSelectedFolder" />
+                <MenuItem x:Name="CtxEdit" Header="Редактировать" Click="OnEditSelected" />
+                <MenuItem x:Name="CtxExport" Header="Экспорт мода" Click="OnExportSelected" />
+                <Separator x:Name="CtxSep" />
+                <MenuItem x:Name="CtxDelete" Header="Удалить мод" Click="OnDeleteSelected" />
+                <MenuItem x:Name="CtxReverse" Click="OnReverseOrder" />
+                <MenuItem x:Name="CtxRefresh" Header="Обновить" Click="OnRefresh" />
+                <MenuItem x:Name="CtxImport" Header="Импорт мода" Click="OnOpenImport" />
+              </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid ColumnDefinitions="40,5*,90,4*" Height="34">
+                  <Border Grid.Column="0" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,1,1">
+                    <Button Classes="check" Click="OnToggleCheck">
+                      <Panel Width="15" Height="15">
+                        <Border CornerRadius="0"
+                                BorderBrush="{DynamicResource AppFg}"
+                                BorderThickness="1"
+                                Opacity="0.55"
+                                IsVisible="{Binding !IsEnabled}" />
+                        <Border CornerRadius="0"
+                                BorderBrush="{DynamicResource AppFg}"
+                                BorderThickness="1"
+                                IsVisible="{Binding IsEnabled}">
+                          <Path Data="M0,4 L3,7 L8.5,0"
+                                Width="9" Height="7" Stretch="Uniform"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Stroke="{DynamicResource AppFg}" StrokeThickness="1.1"
+                                StrokeLineCap="Flat" StrokeJoin="Miter" />
+                        </Border>
+                      </Panel>
+                    </Button>
+                  </Border>
+                  <Border Grid.Column="1" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,1,1">
+                    <TextBlock Text="{Binding DisplayName}" ToolTip.Tip="{Binding DisplayName}"
+                               VerticalAlignment="Center" Padding="8,0"
+                               TextTrimming="CharacterEllipsis" />
+                  </Border>
+                  <Border Grid.Column="2" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,1,1">
+                    <TextBlock Text="{Binding DisplayVersion}" ToolTip.Tip="{Binding DisplayVersion}"
+                               VerticalAlignment="Center" Padding="8,0" TextTrimming="CharacterEllipsis" />
+                  </Border>
+                  <Border Grid.Column="3" BorderBrush="{DynamicResource AppBorder}" BorderThickness="0,0,0,1">
+                    <TextBlock Text="{Binding DisplayAuthor}" ToolTip.Tip="{Binding DisplayAuthor}"
+                               VerticalAlignment="Center" Padding="8,0,16,0" TextTrimming="CharacterEllipsis" />
+                  </Border>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Border Grid.Row="1" x:Name="DropLine" Height="3" VerticalAlignment="Top"
+                  Background="{DynamicResource AppFg}" IsHitTestVisible="False" IsVisible="False" />
+        </Grid>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,12,0,0">
+      <Grid.Styles>
+        <Style Selector="Button">
+          <Setter Property="Padding" Value="11,9" />
+        </Style>
+      </Grid.Styles>
+      <Button Grid.Column="0" x:Name="ApplyBtn" Content="Применить"
+              Classes="primary" Click="OnApply" />
+      <Button Grid.Column="1" x:Name="ImportBtn" Content="Импорт мода"
+              Classes="choice" Margin="8,0,0,0" Click="OnOpenImport" />
+      <Button Grid.Column="3" x:Name="OpenModsBtn" Content="Папка модов"
+              Classes="choice" Click="OnOpenModsFolder" />
+      <Button Grid.Column="4" x:Name="LaunchBtn" Content="Запустить игру"
+              Classes="choice" Margin="6,0,0,0" Click="OnLaunchGame" />
+    </Grid>
+
+    <TextBlock Grid.Row="3" x:Name="StatusText" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Text, RelativeSource={RelativeSource Self}}" Margin="0,10,0,0" />
+
+    <Button Grid.Row="4" x:Name="NoticeBtn" Classes="choice"
+            HorizontalAlignment="Left" Margin="0,5,0,0"
+            IsVisible="False" Click="OnShowWarnings" />
+  </Grid>
+</UserControl>

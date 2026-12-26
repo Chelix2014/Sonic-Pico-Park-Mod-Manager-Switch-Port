@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.1</Version>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon Condition="'$(RuntimeIdentifier)' == '' Or $(RuntimeIdentifier.StartsWith('win'))">Mod Manager.ico</ApplicationIcon>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Mod Manager.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
+    <PackageReference Include="AssetsTools.NET" Version="3.0.0" />
+  </ItemGroup>
+  <Target Name="PackageWindowsUpdate" AfterTargets="Publish" Condition="'$(CreateUpdatePackage)' == 'true'">
+    <Error Condition="'$(RuntimeIdentifier)' != 'win-x64' Or '$(PublishSingleFile)' != 'true' Or '$(SelfContained)' != 'true' Or '$(IncludeNativeLibrariesForSelfExtract)' != 'true'"
+           Text="Updates require the self-contained Windows x64 single-file build with native libraries included." />
+    <PropertyGroup>
+      <UpdateDir>$(IntermediateOutputPath)package-$([System.Guid]::NewGuid().ToString('N'))/</UpdateDir>
+      <UpdateName>Sonic-Pico-Park-Mod-Manager-v$(Version)-win-x64.zip</UpdateName>
+    </PropertyGroup>
+    <Copy SourceFiles="$(PublishDir)/SppModManager.exe" DestinationFolder="$(UpdateDir)" />
+    <ZipDirectory SourceDirectory="$(UpdateDir)" DestinationFile="$(PublishDir)/$(UpdateName)" Overwrite="true" />
+    <Delete Files="$(UpdateDir)SppModManager.exe" />
+    <RemoveDir Directories="$(UpdateDir)" />
+    <GetFileHash Files="$(PublishDir)/$(UpdateName)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="UpdateHash" />
+    </GetFileHash>
+    <WriteLinesToFile File="$(PublishDir)/SHA256SUMS.txt" Lines="$(UpdateHash)  $(UpdateName)" Overwrite="true" />
+  </Target>
+</Project>

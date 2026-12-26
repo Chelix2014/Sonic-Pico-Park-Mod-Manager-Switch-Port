@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:SppModManager.UI.Views"
+        x:Class="SppModManager.UI.MainWindow"
+        Title="Sonic Pico Park Mod Manager"
+        Icon="avares://SppModManager/Mod Manager.ico"
+        Width="620" Height="480"
+        MinWidth="620" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        DragDrop.AllowDrop="True">
+  <Grid RowDefinitions="Auto,*">
+    <Border x:Name="UpdateBanner" IsVisible="False" Background="{DynamicResource AppHover}" Padding="16,10">
+      <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+        <TextBlock x:Name="UpdateMessage" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0" />
+        <Button Grid.Column="1" x:Name="InstallButton" Classes="primary" Click="InstallUpdate" />
+        <Button Grid.Column="2" x:Name="DismissButton" Classes="choice" Margin="8,0,0,0" Click="DismissUpdate" />
+        <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" x:Name="UpdateProgress" Height="4" Margin="0,8,0,0"
+                     IsVisible="False" Maximum="100"/>
+      </Grid>
+    </Border>
+    <Panel Grid.Row="1" x:Name="ContentPanel" ClipToBounds="True">
+      <views:ModListView x:Name="ListView" />
+      <views:SettingsView x:Name="SettingsView" IsVisible="False" />
+    </Panel>
+  </Grid>
+</Window>

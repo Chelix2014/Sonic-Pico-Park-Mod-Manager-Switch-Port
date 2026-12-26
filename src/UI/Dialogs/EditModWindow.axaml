@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SppModManager.UI.Dialogs.EditModWindow"
+        Icon="avares://SppModManager/Mod Manager.ico"
+        Title="Редактировать мод"
+        Width="560" Height="630"
+        MinWidth="440" MinHeight="360"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="18">
+    <TextBlock Grid.Row="0" x:Name="FolderTitle" TextTrimming="CharacterEllipsis" FontSize="17" FontWeight="Bold"
+               Margin="0,0,0,12" />
+
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <Border Classes="card" Padding="14">
+      <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="*,12,*">
+          <StackPanel Grid.Column="0" Spacing="4">
+            <TextBlock x:Name="NameLabel" Text="Название" />
+            <TextBox x:Name="NameBox" Classes="editor" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="4">
+            <TextBlock x:Name="AuthorLabel" Text="Автор" />
+            <TextBox x:Name="AuthorBox" Classes="editor" />
+          </StackPanel>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,12,*">
+          <StackPanel Grid.Column="0" Spacing="4">
+            <TextBlock x:Name="VersionLabel" Text="Версия" />
+            <TextBox x:Name="VersionBox" Classes="editor" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="4">
+            <TextBlock x:Name="DateLabel" Text="Дата релиза" />
+            <TextBox x:Name="DateBox" Classes="editor" />
+          </StackPanel>
+        </Grid>
+
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="PackageLabel" Text="Пакет" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBox Grid.Column="0" x:Name="PackageBox" Classes="editor" />
+            <Button Grid.Column="1" x:Name="PackageBtn" Content="Обзор…"
+                    Classes="path" Margin="7,0,0,0" Click="OnChoosePackage" />
+          </Grid>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+          <TextBlock x:Name="DescLabel" Text="Описание" />
+          <TextBox x:Name="DescBox" Classes="editor" AcceptsReturn="True"
+                   TextWrapping="Wrap" Height="78" VerticalContentAlignment="Top" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock x:Name="BannerLabel" Text="Баннер" />
+          <Button x:Name="BannerBtn" Classes="path" HorizontalAlignment="Left"
+                  Padding="4" Click="OnChooseBanner">
+            <Panel>
+              <TextBlock x:Name="BannerBtnText" Text="Выбрать баннер" Padding="10,4" />
+              <Image x:Name="BannerPreview" MaxWidth="320" MaxHeight="92" Stretch="Uniform" />
+            </Panel>
+          </Button>
+          <TextBlock x:Name="BannerHint" Text="Нажмите на картинку, чтобы заменить баннер"
+                     FontSize="11" Opacity="0.75" IsVisible="False" />
+        </StackPanel>
+      </StackPanel>
+      </Border>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right"
+                Spacing="8" Margin="0,14,0,0">
+      <Button x:Name="CancelBtn" Content="Закрыть" Classes="choice" Click="OnCancel" />
+      <Button x:Name="SaveBtn" Content="Сохранить" Classes="primary" Click="OnSave" />
+    </StackPanel>
+  </Grid>
+</Window>

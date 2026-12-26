@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+publish/
+mods/
+settings.json
+settings.json.tmp
+*.zip
+*.7z
