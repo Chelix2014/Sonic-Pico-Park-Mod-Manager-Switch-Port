@@ -8,12 +8,12 @@
 
 ## English
 
-Native **C++17 / `libnx` / `SDL2`** port of [SmileyWorld's Sonic Pico Park Mod Manager](https://github.com) for modded **Nintendo Switch** consoles running **Atmosphere (LayeredFS)**.
+Native **C++17 / `libnx` / `SDL2`** port of [SmileyWorld's Sonic Pico Park Mod Manager](https://github.com/SmileyWorld/Sonic-Pico-Park-Mod-Manager) for modded **Nintendo Switch** consoles running **Atmosphere (LayeredFS)**.
 
 Built with AI assistance (Gemini) on top of the original open-source architecture by SmileyWorld.
 
 ### Installation & Usage
-1. Download `SppModManager.nro` from the [Releases](../../releases) page and place it into `sdmc:/switch/` on your Switch SD card.
+1. Download `SppModManager.nro` from the [Releases](https://github.com/Chelix2014/Sonic-Pico-Park-Mod-Manager-Switch-Port/releases) page and place it into `sdmc:/switch/` on your Switch SD card.
 2. Launch **Sonic Pico Park Mod Manager** via Homebrew Launcher (Album). On first launch, it automatically creates `sdmc:/mods/SonicPicoPark/_base/`.
 3. Copy the original unpatched `resources.assets.resS` from your *SONIC PICO PARK* (`0100A1A029580000`) RomFS dump (`romfs/Data/resources.assets.resS`) into `sdmc:/mods/SonicPicoPark/_base/`.
 4. Place mod folders (containing `mod.json` and `*.spp`, identical to the PC version) into `sdmc:/mods/SonicPicoPark/`.
@@ -36,7 +36,7 @@ Built with AI assistance (Gemini) on top of the original open-source architectur
 Собрано с помощью ИИ (Gemini) на базе открытого исходного кода оригинала от SmileyWorld.
 
 ### Установка и запуск
-1. Скачай `SppModManager.nro` со страницы [Releases](../../releases) и закинь в папку `sdmc:/switch/` на SD-карте Switch.
+1. Скачай `SppModManager.nro` со страницы [Releases](https://github.com/Chelix2014/Sonic-Pico-Park-Mod-Manager-Switch-Port/releases) и закинь в папку `sdmc:/switch/` на SD-карте Switch.
 2. Запусти **Sonic Pico Park Mod Manager** через Homebrew Launcher («Альбом»). При первом запуске программа сама создаст папку `sdmc:/mods/SonicPicoPark/_base/`.
 3. Положи оригинальный (непатченный) файл `resources.assets.resS` из дампа RomFS игры *SONIC PICO PARK* (`0100A1A029580000/romfs/Data/resources.assets.resS`) в `sdmc:/mods/SonicPicoPark/_base/`.
 4. Закинь папки с модами (внутри `mod.json` и `*.spp`, как в ПК-версии) в `sdmc:/mods/SonicPicoPark/`.
