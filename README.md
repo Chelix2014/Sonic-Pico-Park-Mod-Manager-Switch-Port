@@ -3,54 +3,50 @@
 </p>
 
 <p align="center">
-  <img src="docs/ai-disclosure.svg">
+  <img src="docs/ai-disclosure.svg" alt="AI WAS USED">
 </p>
-
-**English**
-
-I used ChatGPT and Codex to build this mod manager. I want to say that up front because I understand why low-effort AI-generated projects frustrate people.
-
-I couldn’t find a mod manager for Sonic Pico Park, so I decided to try making one. I don’t have much coding experience, and AI helped me get the tool working.
-
-Thanks for understanding.
-
-**Русский**
-
-Данный менеджер был создан с помощью ChatGPT и Codex.
-Хочу сказать об этом сразу, потому что прекрасно понимаю, что людей раздражают проекты с некачественным использованием ИИ.
-
-Я не нашёл в открытом доступе менеджер модов для Sonic Pico Park и решил попробовать сделать свой. У меня мало опыта в программировании, и ИИ помог мне довести программу до рабочего состояния.
-
-Спасибо за понимание.
-
-# Sonic Pico Park Mod Manager
-
-**v0.1 · Sonic Pico Park 1.0.2 · Windows x64 · C# / Avalonia UI**
-
-[Build from source / Сборка из исходников](DEVELOPMENT.md)
 
 ## English
 
-Import mods from a folder or ZIP archive, change textures and character names, and launch the game from the manager. Mods are distributed separately.
+Native **C++17 / `libnx` / `SDL2`** port of [SmileyWorld's Sonic Pico Park Mod Manager](https://github.com) for modded **Nintendo Switch** consoles running **Atmosphere (LayeredFS)**.
 
-1. Close the game. If another manager has applied mods, restore the original files with that manager first.
-2. Run `SppModManager.exe`. Check the game folder in **Settings**.
-3. Choose **Import mod** or drag a ZIP archive or mod folder onto the window. Check the mods you want to enable.
-4. Click **Apply**, then **Launch game**.
+Built with AI assistance (Gemini) on top of the original open-source architecture by SmileyWorld.
 
-Right-click a mod to view its details, edit its metadata, open its folder, export a ZIP or delete it. Importing another mod with the same name replaces the existing folder.
+### Installation & Usage
+1. Download `SppModManager.nro` from the [Releases](../../releases) page and place it into `sdmc:/switch/` on your Switch SD card.
+2. Launch **Sonic Pico Park Mod Manager** via Homebrew Launcher (Album). On first launch, it automatically creates `sdmc:/mods/SonicPicoPark/_base/`.
+3. Copy the original unpatched `resources.assets.resS` from your *SONIC PICO PARK* (`0100A1A029580000`) RomFS dump (`romfs/Data/resources.assets.resS`) into `sdmc:/mods/SonicPicoPark/_base/`.
+4. Place mod folders (containing `mod.json` and `*.spp`, identical to the PC version) into `sdmc:/mods/SonicPicoPark/`.
 
-To restore the game, close it, clear all checkboxes and click **Apply**. Keep the `SppModManager Backups` folder in the game directory. It contains the original files.
+### Controls
+* **D-Pad Up / Down:** Select mod
+* **A:** Toggle mod enabled / disabled
+* **X:** Apply enabled mods to LayeredFS (`sdmc:/atmosphere/contents/0100A1A029580000/romfs/Data/`)
+* **Y:** Switch Light / Dark theme
+* **L / R:** Switch language (`RU` / `EN`)
+* **+ (Plus):** Launch *SONIC PICO PARK* (`0100A1A029580000`)
+* **B:** Exit
+
+---
 
 ## Русский
 
-Менеджер позволяет менять текстуры и имена персонажей, управлять модами и запускать игру. Моды распространяются отдельно.
+Нативный порт [Sonic Pico Park Mod Manager](https://github.com/SmileyWorld/Sonic-Pico-Park-Mod-Manager) от SmileyWorld для прошитой **Nintendo Switch** (**Atmosphere / LayeredFS**), написанный на **C++17 / `libnx` / `SDL2`**.
 
-1. Закройте игру. Если вы применяли моды в другом менеджере, сначала восстановите через него оригинальные файлы.
-2. Запустите `SppModManager.exe`. В настройках проверьте путь к игре.
-3. Нажмите **Импорт мода** или перетащите ZIP-архив либо папку мода в окно. Отметьте нужные моды.
-4. Нажмите **Применить**, затем **Запустить игру**.
+Собрано с помощью ИИ (Gemini) на базе открытого исходного кода оригинала от SmileyWorld.
 
-Щёлкните по моду правой кнопкой мыши, чтобы посмотреть сведения, отредактировать данные, открыть папку, экспортировать ZIP или удалить мод. При импорте мода с тем же названием менеджер заменяет его папку.
+### Установка и запуск
+1. Скачай `SppModManager.nro` со страницы [Releases](../../releases) и закинь в папку `sdmc:/switch/` на SD-карте Switch.
+2. Запусти **Sonic Pico Park Mod Manager** через Homebrew Launcher («Альбом»). При первом запуске программа сама создаст папку `sdmc:/mods/SonicPicoPark/_base/`.
+3. Положи оригинальный (непатченный) файл `resources.assets.resS` из дампа RomFS игры *SONIC PICO PARK* (`0100A1A029580000/romfs/Data/resources.assets.resS`) в `sdmc:/mods/SonicPicoPark/_base/`.
+4. Закинь папки с модами (внутри `mod.json` и `*.spp`, как в ПК-версии) в `sdmc:/mods/SonicPicoPark/`.
 
-Чтобы восстановить игру, закройте её, снимите все галочки и нажмите **Применить**. Сохраните папку `SppModManager Backups` в каталоге игры. В ней лежат оригинальные файлы.
+### Управление
+* **Крестовина Вверх / Вниз:** Выбор мода
+* **A:** Включить / выключить мод
+* **X:** Применить выбранные моды в LayeredFS (`sdmc:/atmosphere/contents/0100A1A029580000/romfs/Data/`)
+* **Y:** Переключить тему (`Light` / `Dark`)
+* **L / R:** Переключить язык (`RU` / `EN`)
+* **+ (Plus):** Запустить *SONIC PICO PARK* (`0100A1A029580000`)
+* **B:** Выход
+
